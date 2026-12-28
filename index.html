@@ -452,7 +452,7 @@ function onCell(i){
 function pointsFor(cat){return DIFF[G.diff].m*(100+20*(G.streak-1)+10*cat)}
 function reveal(){
  if(!R||R.phase==='res')return;
- stopTimer();R.phase='res';
+ stopTimer();$('timer').textContent='';R.phase='res';
  var d=R.d,pk=R.picks.slice().sort(function(a,b){return a-b}),i;
  R.picks=pk;
  var mine=pk.map(function(x){return d.board[x]});
@@ -500,7 +500,7 @@ function reveal(){
  else if(out==='tie')mb.textContent='🔄 새 카드로 다시 (무승부는 횟수에 안 들어가요)';
  else mb.textContent=G.mode==='practice'?'▶ 다음 문제':'▶ 다음 라운드';
  $('quitBtn').style.display=(G.mode==='run'&&!G.over&&G.score>0)?'':'none';
- var m2=G.mode==='practice'?(out==='opt'?'최적 선택! 🎯':'다음엔 더 높은 조합을 찾아봐요.'):out==='win'?'승리! '+handName(R.myH)+'로 '+handName(R.aiH)+'을(를) 이겼어요.':out==='lose'?'졌어요. 컴퓨터의 '+handName(R.aiH)+'가 더 높아요.':'같은 족보라 무승부예요.';
+ var m2=G.mode==='practice'?(out==='opt'?'최적 선택! 🎯':'다음엔 더 높은 조합을 찾아봐요.'):out==='win'?'승리! 내 '+handName(R.myH)+' vs 컴퓨터 '+handName(R.aiH):out==='lose'?'패배… 컴퓨터는 '+handName(R.aiH)+', 나는 '+handName(R.myH)+'.':'같은 족보라 무승부예요.';
  msg(m2);hud();
  if(G.over)setTimeout(function(){if(G&&G.over&&!G.closed)finish()},1100);
 }
